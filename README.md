@@ -25,21 +25,7 @@ We designed **8 screens** from scratch in `layout.pen`, using pen.dev's componen
 
 We worked atomically — reusable components (buttons, cards, switches, progress rings, tab bars) defined once and instanced everywhere, so a single edit propagated across all screens. Design tokens (colors, `Geist` + `JetBrains Mono` fonts) were kept as variables.
 
-### 2. Iterative design fixes
-
-A review pass against the original spec found and fixed real issues:
-
-- **Centered the Add Workout modal** so it no longer sat on top of the Workouts screen.
-- **Replaced static time chips with a functional time-wheel picker** (Hour / Minute / AM-PM columns).
-- **Corrected CTA labels** — "Add workout" and "Mark complete" — instead of generic "Button".
-- **Added the missing Plank Set** as the third exercise everywhere.
-- **Today's Plan** now shows Morning Strength + HIIT Intervals cards.
-- **Removed FABs** from tabs that never needed them (Home, Activity, Profile).
-- **Tightened the filter row** to All / Strength / HIIT / Run / Yoga, plus a "View all workouts" link.
-- **Removed the OS status bar from every screen** — time, Wi-Fi and battery are *device* chrome, not *app* components.
-- Exported each screen to PNG and to HTML/Tailwind to study the design as code before writing any markup.
-
-### 3. From pixels to a functional web app
+### 2. From pixels to a functional web app
 
 The design was rebuilt as a real React app with a fully wired navigation graph (tab bar, pushed screens, route-driven dialog) and interactive states: search, filter tabs, time + date picking, mark-complete toggles, a settings switch, and toasts. All content runs on mock data matching the design.
 
@@ -50,6 +36,8 @@ Everything used here is free, open-source or free-to-use — no paid services:
 | Tool | Role |
 | --- | --- |
 | [pen.dev](https://pen.dev) | Free design canvas (`layout.pen` format, MCP + CLI) |
+| [OpenCode](https://opencode.ai) | Free, open-source coding agent that drove the whole project |
+| [Big Pickle](https://opencode.ai) | The free LLM model running inside OpenCode |
 | [Vite](https://vite.dev) | Build tool & dev server |
 | [React 19](https://react.dev) + TypeScript | UI library & typed language |
 | [Tailwind CSS v4](https://tailwindcss.com) | Utility-first styling (`@tailwindcss/vite`) |
@@ -60,6 +48,8 @@ Everything used here is free, open-source or free-to-use — no paid services:
 | [Biome](https://biomejs.dev) | Lint + format, with first-party Tailwind rules |
 | [pnpm](https://pnpm.io) | Fast, strict package manager |
 | [Geist](https://vercel.com/font) & [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Free fonts via Google Fonts |
+
+> **A note on the AI**: the assistant we used, **OpenCode**, runs on the **Big Pickle** LLM. Staying on a free model kept the whole project at zero cost, but a more performant model would have produced even better design and code results.
 
 ## Run it
 
